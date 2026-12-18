@@ -1,0 +1,34 @@
+# .NET / Visual Studio / Rider
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+dist/
+
+# Python / FastAPI / Pytest
+.venv/
+DoctorX.AI/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime storage & local databases
+storage/
+DoctorX.AI/storage/
+DoctorX.API/storage/
+*.db
+*.sqlite
+*.sqlite3
+
+# Secrets & Environment Files (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+appsettings.Production.json
+appsettings.Development.json

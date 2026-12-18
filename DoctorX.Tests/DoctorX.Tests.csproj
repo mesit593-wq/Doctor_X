@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>DoctorX.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.0.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DoctorX.API\DoctorX.API.csproj" />
+    <ProjectReference Include="..\DoctorX.Data\DoctorX.Data.csproj" />
+    <ProjectReference Include="..\DoctorX.Desktop\DoctorX.Desktop.csproj" />
+    <ProjectReference Include="..\DoctorX.Shared\DoctorX.Shared.csproj" />
+  </ItemGroup>
+</Project>

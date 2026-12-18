@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Branding -->
+    <sys:String x:Key="App_Name">DOCTOR X</sys:String>
+    <sys:String x:Key="App_Tagline">ብልሒ ዘለዎ ናይ ጥዕና ሓጋዚኹም</sys:String>
+    <sys:String x:Key="App_SafetyDisclaimer">DOCTOR X ናይ AI ሓበሬታ ጥዕና ሓጋዚ እምበር ንሓካይም፣ ነርሳት ወይ ፋርማሲስታት ኣይትክእን እዩ። ዝተረጋገጸ መርመራ ወይ መድሓኒት ኣይእዝዝን።</sys:String>
+
+    <!-- Navigation -->
+    <sys:String x:Key="Nav_Dashboard">ቀንዲ ገጽ</sys:String>
+    <sys:String x:Key="Nav_AiChat">ናይ AI ዕላል ጥዕና</sys:String>
+    <sys:String x:Key="Nav_SymptomChecker">መርመሪ ምልክታት</sys:String>
+    <sys:String x:Key="Nav_MedicalLibrary">ቤተ-መጻሕፍቲ ሕክምና</sys:String>
+    <sys:String x:Key="Nav_TraditionalModern">ባህላውን ዘመናውን</sys:String>
+    <sys:String x:Key="Nav_HealthcareFinder">ትካላት ጥዕና ድለ</sys:String>
+    <sys:String x:Key="Nav_Appointments">ቆጸራ ሕክምና</sys:String>
+    <sys:String x:Key="Nav_History">ታሪኽ ዕላል</sys:String>
+    <sys:String x:Key="Nav_Profile">መግለጺ ተጠቃሚ</sys:String>
+    <sys:String x:Key="Nav_Settings">ቅጥዕታት</sys:String>
+    <sys:String x:Key="Nav_AdminPortal">ክፍሊ ምምሕዳር</sys:String>
+    <sys:String x:Key="Nav_CollapseSidebar">ዝርዝር ዕጸው</sys:String>
+    <sys:String x:Key="Nav_ExpandSidebar">ዝርዝር ክፈት</sys:String>
+
+    <!-- Topbar & Common -->
+    <sys:String x:Key="Top_Language">ቋንቋ</sys:String>
+    <sys:String x:Key="Top_ThemeLight">ብሩህ</sys:String>
+    <sys:String x:Key="Top_ThemeDark">ጸልማት</sys:String>
+    <sys:String x:Key="Top_EmergencyBtn">መምርሒ ህጹጽ</sys:String>
+    <sys:String x:Key="Top_ConnectionOffline">ካብ መስመር ወጻኢ (ምዕራፍ 1)</sys:String>
+    <sys:String x:Key="Top_Notifications">መፍለጢታት</sys:String>
+    <sys:String x:Key="Top_SignOut">ውጻእ</sys:String>
+    <sys:String x:Key="Common_Search">ድለ</sys:String>
+    <sys:String x:Key="Common_Close">ዕጸው</sys:String>
+    <sys:String x:Key="Common_Back">ተመለስ</sys:String>
+    <sys:String x:Key="Common_Next">ቀጻሊ</sys:String>
+    <sys:String x:Key="Common_Submit">ስደድ</sys:String>
+
+    <!-- Welcome & Authentication -->
+    <sys:String x:Key="Welcome_Headline">ተበጻሕን እሙንን ሓበሬታ ጥዕና ብቋንቋኹም</sys:String>
+    <sys:String x:Key="Welcome_Intro">እሙን ትምህርቲ ሕክምና፣ ውሑስ መምርሒ ምልክታት፣ ባህላውን ዘመናውን ሓበሬታ ጥዕና ኢትዮጵያን ሓበሬታ ትካላት ጥዕናን ርኸቡ።</sys:String>
+    <sys:String x:Key="Welcome_SelectLang">ዝደለኹምዎ ቋንቋ ምረጹ</sys:String>
+    <sys:String x:Key="Welcome_EnterPreview">ናብ ቀንዲ መተግበሪ እቶ (ምዕራፍ 1)</sys:String>
+    <sys:String x:Key="Auth_TabLogin">እቶ</sys:String>
+    <sys:String x:Key="Auth_TabRegister">መዝገብ ክፈት</sys:String>
+    <sys:String x:Key="Auth_TabRecover">መሕለፊ ቃል ምላሽ</sys:String>
+    <sys:String x:Key="Auth_FullName">ምሉእ ስም</sys:String>
+    <sys:String x:Key="Auth_Email">ኢሜይል</sys:String>
+    <sys:String x:Key="Auth_Password">መሕለፊ ቃል</sys:String>
+    <sys:String x:Key="Auth_ConfirmPassword">መሕለፊ ቃል ኣረጋግጽ</sys:String>
+    <sys:String x:Key="Auth_ShowPassword">መሕለፊ ቃል ኣርኢ</sys:String>
+    <sys:String x:Key="Auth_LoginAction">ኣረጋግጽን እቶን</sys:String>
+    <sys:String x:Key="Auth_RegisterAction">ኣረጋግጽን ተመዝገብን</sys:String>
+    <sys:String x:Key="Auth_RecoverAction">መሕለፊ ቃል ዳግም ጀምር</sys:String>
+    <sys:String x:Key="Auth_BackendPendingNotice">ኣገልግሎት ባክኤንድ (ምዕራፍ 3) ገና ኣይተራኸበን። ምዕራፍ 1 ንምርኣይ "ናብ ቀንዲ መተግበሪ እቶ" ተጠቐሙ።</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dash_WelcomeTitle">ብደሓን መጻእኩም ናብ DOCTOR X</sys:String>
+    <sys:String x:Key="Dash_WelcomeSubtitle">እሙን ትምህርቲ ጥዕና፣ ህጹጽ መምርሕን ሓገዝ ብሓሙሽተ ቋንቋታትን።</sys:String>
+    <sys:String x:Key="Dash_SearchPlaceholder">ቀዳምነት ዝወሃቦም ናይ ጥዕና ኣርእስትታት ኢትዮጵያ ድለ (ንኣብነት ዓሶ፣ ቲቢ፣ ሽኮር)...</sys:String>
+    <sys:String x:Key="Dash_QuickActions">ቅልጡፍ ስጉምትታት</sys:String>
+    <sys:String x:Key="Dash_StartChat">ናይ AI ዕላል ጥዕና ክፈት</sys:String>
+    <sys:String x:Key="Dash_CheckSymptoms">መርመሪ ምልክታት ጀምር</sys:String>
+    <sys:String x:Key="Dash_FindCare">ኣብ ቀረባ ዘለዉ ትካላት ጥዕና ድለ</sys:String>
+    <sys:String x:Key="Dash_EmergencyShortcut">ምልክታት ህጹጽ ሓደጋ</sys:String>
+    <sys:String x:Key="Dash_TopicsHeader">ኣብ ኢትዮጵያ ቀዳምነት ዝወሃቦም ኣርእስትታት ጥዕና</sys:String>
+    <sys:String x:Key="Dash_RecentConversations">ናይ ቀረባ እዋን ዕላላት</sys:String>
+    <sys:String x:Key="Dash_NoConversations">ዝተዓቀበ ዕላል ገና የለን። ታሪኽ ዕላል ኣብ ምዕራፍ 3ን 6ን ክራኸብ እዩ።</sys:String>
+    <sys:String x:Key="Dash_SystemNotices">መፍለጢታት ስርዓትን ድሕንነትን</sys:String>
+
+    <!-- Emergency -->
+    <sys:String x:Key="Emerg_Title">ምልክታት ህጹጽ ሓደጋ – ቅልጡፍ ሕክምና ርኸቡ</sys:String>
+    <sys:String x:Key="Emerg_Subtitle">እዞም ዝስዕቡ ምልክታት እንተሃልዮም መልሲ AI ኣይትጸበዩ። ብቕልጡፍ ናብ ቀረባ ሆስፒታል ህጹጽ ሕክምና ኪዱ።</sys:String>
+    <sys:String x:Key="Emerg_OfflineNote">እዚ ህጹጽ መምርሒ ብዘይ ኢንተርኔት ኩሉ ግዜ ይሰርሕ።</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings_Title">ትርኢት፣ ቋንቋን ተበጻሕነትን</sys:String>
+    <sys:String x:Key="Settings_TextSize">ዓቐን ጽሑፍ</sys:String>
+    <sys:String x:Key="Settings_FontCompact">ንእሽቶ</sys:String>
+    <sys:String x:Key="Settings_FontStandard">ስሩዕ</sys:String>
+    <sys:String x:Key="Settings_FontLarge">ዓቢ (ንተበጻሕነት)</sys:String>
+    <sys:String x:Key="Settings_ThemeLabel">ሕብሪ ገጽ</sys:String>
+    <sys:String x:Key="Settings_PrivacyNote">ብሕታዊ ዕላላት ጥዕና ብዘይ ግልጺ ፍቓድ ንAI ስልጠና ኣይውዕሉን።</sys:String>
+
+    <!-- Chat, Library, Facilities, Appointments, Admin -->
+    <sys:String x:Key="Chat_Send">ስደድ</sys:String>
+    <sys:String x:Key="Chat_Stop">ኣቋርጽ</sys:String>
+    <sys:String x:Key="Chat_New">ሓድሽ ዕላል</sys:String>
+    <sys:String x:Key="Chat_Clear">ኣጽሪ</sys:String>
+    <sys:String x:Key="Chat_Copy">ቅዳሕ</sys:String>
+    <sys:String x:Key="Chat_Sources">ምንጭታት ሕክምና</sys:String>
+    <sys:String x:Key="Library_AllCategories">ኩሎም ምድባት</sys:String>
+    <sys:String x:Key="Trad_ModernHeader">ሀ. ዘመናዊ ሓበሬታ ሕክምና</sys:String>
+    <sys:String x:Key="Trad_TraditionalHeader">ለ. ባህላዊ ምርምር ጥዕና ኢትዮጵያ</sys:String>
+    <sys:String x:Key="Finder_CityPlaceholder">ከተማ ወይ ክልል (ንኣብነት ኣዲስ ኣበባ፣ መቐለ)</sys:String>
+    <sys:String x:Key="Appt_RequestBtn">ቆጸራ ሕተት</sys:String>
+    <sys:String x:Key="Admin_UploadDoc">ሰነድ ሕክምና ጽዓን</sys:String>
+    <sys:String x:Key="Admin_Approve">ኣጽድቕ</sys:String>
+    <sys:String x:Key="Admin_Reject">ንጸግ</sys:String>
+</ResourceDictionary>

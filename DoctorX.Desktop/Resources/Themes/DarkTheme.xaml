@@ -1,0 +1,54 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- Brand & Clinical Accents -->
+    <Color x:Key="BrandPrimaryColor">#3B82F6</Color>
+    <Color x:Key="BrandPrimaryHoverColor">#2563EB</Color>
+    <Color x:Key="BrandPrimarySoftColor">#172B4D</Color>
+    <Color x:Key="BrandGreenColor">#22C55E</Color>
+    <Color x:Key="BrandGreenSoftColor">#132F23</Color>
+    <Color x:Key="WarningAmberColor">#F59E0B</Color>
+    <Color x:Key="WarningAmberSoftColor">#3A270B</Color>
+    <Color x:Key="EmergencyRedColor">#EF4444</Color>
+    <Color x:Key="EmergencyRedSoftColor">#3D1518</Color>
+
+    <!-- Surfaces -->
+    <Color x:Key="AppBackgroundColor">#0B1220</Color>
+    <Color x:Key="SurfaceCardColor">#152033</Color>
+    <Color x:Key="SurfaceSubtleColor">#1E2B42</Color>
+    <Color x:Key="SidebarBackgroundColor">#090F1B</Color>
+    <Color x:Key="SidebarItemHoverColor">#1B2840</Color>
+    <Color x:Key="SidebarItemActiveColor">#2563EB</Color>
+    <Color x:Key="TopbarBackgroundColor">#111B2E</Color>
+
+    <!-- Text & Borders -->
+    <Color x:Key="TextPrimaryColor">#F1F5F9</Color>
+    <Color x:Key="TextSecondaryColor">#94A3B8</Color>
+    <Color x:Key="TextOnPrimaryColor">#FFFFFF</Color>
+    <SolidColorBrush x:Key="SidebarTextBrush" Color="#CBD5E1"/>
+    <Color x:Key="SidebarTextColor">#CBD5E1</Color>
+    <Color x:Key="BorderSubtleColor">#27364F</Color>
+
+    <!-- Brushes -->
+    <SolidColorBrush x:Key="BrandPrimaryBrush" Color="{StaticResource BrandPrimaryColor}"/>
+    <SolidColorBrush x:Key="BrandPrimaryHoverBrush" Color="{StaticResource BrandPrimaryHoverColor}"/>
+    <SolidColorBrush x:Key="BrandPrimarySoftBrush" Color="{StaticResource BrandPrimarySoftColor}"/>
+    <SolidColorBrush x:Key="BrandGreenBrush" Color="{StaticResource BrandGreenColor}"/>
+    <SolidColorBrush x:Key="BrandGreenSoftBrush" Color="{StaticResource BrandGreenSoftColor}"/>
+    <SolidColorBrush x:Key="WarningAmberBrush" Color="{StaticResource WarningAmberColor}"/>
+    <SolidColorBrush x:Key="WarningAmberSoftBrush" Color="{StaticResource WarningAmberSoftColor}"/>
+    <SolidColorBrush x:Key="EmergencyRedBrush" Color="{StaticResource EmergencyRedColor}"/>
+    <SolidColorBrush x:Key="EmergencyRedSoftBrush" Color="{StaticResource EmergencyRedSoftColor}"/>
+
+    <SolidColorBrush x:Key="AppBackgroundBrush" Color="{StaticResource AppBackgroundColor}"/>
+    <SolidColorBrush x:Key="SurfaceCardBrush" Color="{StaticResource SurfaceCardColor}"/>
+    <SolidColorBrush x:Key="SurfaceSubtleBrush" Color="{StaticResource SurfaceSubtleColor}"/>
+    <SolidColorBrush x:Key="SidebarBackgroundBrush" Color="{StaticResource SidebarBackgroundColor}"/>
+    <SolidColorBrush x:Key="SidebarItemHoverBrush" Color="{StaticResource SidebarItemHoverColor}"/>
+    <SolidColorBrush x:Key="SidebarItemActiveBrush" Color="{StaticResource SidebarItemActiveColor}"/>
+    <SolidColorBrush x:Key="TopbarBackgroundBrush" Color="{StaticResource TopbarBackgroundColor}"/>
+
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextOnPrimaryBrush" Color="{StaticResource TextOnPrimaryColor}"/>
+    <SolidColorBrush x:Key="BorderSubtleBrush" Color="{StaticResource BorderSubtleColor}"/>
+</ResourceDictionary>

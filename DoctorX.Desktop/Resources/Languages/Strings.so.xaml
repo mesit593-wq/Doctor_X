@@ -1,0 +1,99 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+    <!-- Branding -->
+    <sys:String x:Key="App_Name">DOCTOR X</sys:String>
+    <sys:String x:Key="App_Tagline">Kaaliyahaaga Caafimaadka ee Casriga ah</sys:String>
+    <sys:String x:Key="App_SafetyDisclaimer">DOCTOR X waa kaaliye macluumaad caafimaad oo AI ah, ma beddelo dhakhaatiirta, kalkaaliyayaasha, ama farmashiistayaasha. Ma bixiyo baaritaan la xaqiijiyay mana qoro daawooyin.</sys:String>
+
+    <!-- Navigation -->
+    <sys:String x:Key="Nav_Dashboard">Bogga Hore</sys:String>
+    <sys:String x:Key="Nav_AiChat">Wada-sheekeysiga AI</sys:String>
+    <sys:String x:Key="Nav_SymptomChecker">Hubiyaha Calaamadaha</sys:String>
+    <sys:String x:Key="Nav_MedicalLibrary">Maktabadda Caafimaadka</sys:String>
+    <sys:String x:Key="Nav_TraditionalModern">Dhaqan &amp; Casri</sys:String>
+    <sys:String x:Key="Nav_HealthcareFinder">Raadi Xarumaha Caafimaadka</sys:String>
+    <sys:String x:Key="Nav_Appointments">Ballamaha</sys:String>
+    <sys:String x:Key="Nav_History">Taariikhda Wada-sheekeysiga</sys:String>
+    <sys:String x:Key="Nav_Profile">Xogta Isticmaalaha</sys:String>
+    <sys:String x:Key="Nav_Settings">Dejinta</sys:String>
+    <sys:String x:Key="Nav_AdminPortal">Bogga Maamulka</sys:String>
+    <sys:String x:Key="Nav_CollapseSidebar">Yaree Liiska</sys:String>
+    <sys:String x:Key="Nav_ExpandSidebar">Balaari Liiska</sys:String>
+
+    <!-- Topbar & Common -->
+    <sys:String x:Key="Top_Language">Luqad</sys:String>
+    <sys:String x:Key="Top_ThemeLight">Iftiin</sys:String>
+    <sys:String x:Key="Top_ThemeDark">Madow</sys:String>
+    <sys:String x:Key="Top_EmergencyBtn">Hagaha Degdegga</sys:String>
+    <sys:String x:Key="Top_ConnectionOffline">Offline (Marxaladda 1)</sys:String>
+    <sys:String x:Key="Top_Notifications">Ogeysiisyada</sys:String>
+    <sys:String x:Key="Top_SignOut">Ka Bax</sys:String>
+    <sys:String x:Key="Common_Search">Raadi</sys:String>
+    <sys:String x:Key="Common_Close">Xir</sys:String>
+    <sys:String x:Key="Common_Back">Dib u noqo</sys:String>
+    <sys:String x:Key="Common_Next">Xiga</sys:String>
+    <sys:String x:Key="Common_Submit">Dir</sys:String>
+
+    <!-- Welcome & Authentication -->
+    <sys:String x:Key="Welcome_Headline">Macluumaad Caafimaad oo La Heli Karo oo Luqaddaada ah</sys:String>
+    <sys:String x:Key="Welcome_Intro">Baro waxbarasho caafimaad oo la isku halleyn karo, hagid calaamado oo badbaado leh, aqoonta caafimaadka dhaqanka iyo casriga ee Itoobiya, iyo xarumaha caafimaadka.</sys:String>
+    <sys:String x:Key="Welcome_SelectLang">Dooro Luqaddaada</sys:String>
+    <sys:String x:Key="Welcome_EnterPreview">Gal Shaqada Desktop-ka (Marxaladda 1)</sys:String>
+    <sys:String x:Key="Auth_TabLogin">Soo Gal</sys:String>
+    <sys:String x:Key="Auth_TabRegister">Samee Akoon</sys:String>
+    <sys:String x:Key="Auth_TabRecover">Soo Celi Furaha</sys:String>
+    <sys:String x:Key="Auth_FullName">Magaca Buuxa</sys:String>
+    <sys:String x:Key="Auth_Email">Iimaylka</sys:String>
+    <sys:String x:Key="Auth_Password">Furaha Sirta</sys:String>
+    <sys:String x:Key="Auth_ConfirmPassword">Xaqiiji Furaha Sirta</sys:String>
+    <sys:String x:Key="Auth_ShowPassword">Muuji furaha</sys:String>
+    <sys:String x:Key="Auth_LoginAction">Xaqiiji &amp; Soo Gal</sys:String>
+    <sys:String x:Key="Auth_RegisterAction">Xaqiiji &amp; Isdiiwaangeli</sys:String>
+    <sys:String x:Key="Auth_RecoverAction">Codso Dib-u-dejinta Furaha</sys:String>
+    <sys:String x:Key="Auth_BackendPendingNotice">Adeegga xaqiijinta backend (Marxaladda 3) weli lama xiriirin. Isticmaal "Gal Shaqada Desktop-ka" si aad u sahamiso Marxaladda 1.</sys:String>
+
+    <!-- Dashboard -->
+    <sys:String x:Key="Dash_WelcomeTitle">Ku soo dhawoow DOCTOR X</sys:String>
+    <sys:String x:Key="Dash_WelcomeSubtitle">Waxbarasho caafimaad oo la isku halleyn karo, hagaha degdegga, iyo taageerada shan luqadood.</sys:String>
+    <sys:String x:Key="Dash_SearchPlaceholder">Raadi mawduucyada caafimaadka mudnaanta leh ee Itoobiya (tusaale Duumo, Qaaxo, Sonkorow)...</sys:String>
+    <sys:String x:Key="Dash_QuickActions">Hawlaha Degdegga ah</sys:String>
+    <sys:String x:Key="Dash_StartChat">Fur Wada-sheekeysiga AI</sys:String>
+    <sys:String x:Key="Dash_CheckSymptoms">Bilow Hubiyaha Calaamadaha</sys:String>
+    <sys:String x:Key="Dash_FindCare">Raadi Xarun Caafimaad oo Ku Dhow</sys:String>
+    <sys:String x:Key="Dash_EmergencyShortcut">Calaamadaha Digniinta Degdegga</sys:String>
+    <sys:String x:Key="Dash_TopicsHeader">Mawduucyada Caafimaadka ee Mudnaanta u leh Itoobiya</sys:String>
+    <sys:String x:Key="Dash_RecentConversations">Wada-sheekeysiyadii Dhawaa</sys:String>
+    <sys:String x:Key="Dash_NoConversations">Weli ma jiro wada-sheekeysi la kaydiyay. Taariikhda wada-sheekeysigu waxay ku xirmaysaa Marxaladda 3 &amp; 6.</sys:String>
+    <sys:String x:Key="Dash_SystemNotices">Ogeysiisyada Nidaamka &amp; Badbaadada</sys:String>
+
+    <!-- Emergency -->
+    <sys:String x:Key="Emerg_Title">Calaamadaha Digniinta Degdegga – Raadso Daryeel Degdeg ah</sys:String>
+    <sys:String x:Key="Emerg_Subtitle">Haddii calaamadahan mid ka mid ah kugu dhacaan, ha sugin jawaabta AI. Isla markiiba tag isbitaalka degdegga ah ee kuugu dhow.</sys:String>
+    <sys:String x:Key="Emerg_OfflineNote">Hagahan degdegga ahi wuxuu shaqeeyaa xitaa haddii internetku maqan yahay.</sys:String>
+
+    <!-- Settings -->
+    <sys:String x:Key="Settings_Title">Muuqaalka, Luqadda &amp; Helitaanka</sys:String>
+    <sys:String x:Key="Settings_TextSize">Cabbirka Qoraalka</sys:String>
+    <sys:String x:Key="Settings_FontCompact">Yar</sys:String>
+    <sys:String x:Key="Settings_FontStandard">Caadi</sys:String>
+    <sys:String x:Key="Settings_FontLarge">Weyn (Helitaan Fudud)</sys:String>
+    <sys:String x:Key="Settings_ThemeLabel">Midabka Shaashadda</sys:String>
+    <sys:String x:Key="Settings_PrivacyNote">Wada-sheekeysiyada caafimaadka gaarka ah looma isticmaalo tababarka AI oggolaansho cad la'aanteed.</sys:String>
+
+    <!-- Chat, Library, Facilities, Appointments, Admin -->
+    <sys:String x:Key="Chat_Send">Dir</sys:String>
+    <sys:String x:Key="Chat_Stop">Jooji</sys:String>
+    <sys:String x:Key="Chat_New">Wada-sheekeysi Cusub</sys:String>
+    <sys:String x:Key="Chat_Clear">Nadiifi</sys:String>
+    <sys:String x:Key="Chat_Copy">Koobi</sys:String>
+    <sys:String x:Key="Chat_Sources">Ilaha Caafimaadka</sys:String>
+    <sys:String x:Key="Library_AllCategories">Dhammaan Qaybaha</sys:String>
+    <sys:String x:Key="Trad_ModernHeader">A. MACLUUMAADKA CAAFIMAADKA CASRIGA</sys:String>
+    <sys:String x:Key="Trad_TraditionalHeader">B. CILMI-BAARISTA CAAFIMAADKA DHAQANKA ITOOBIYA</sys:String>
+    <sys:String x:Key="Finder_CityPlaceholder">Magaalo ama Gobol (tusaale Addis Ababa, Jigjiga)</sys:String>
+    <sys:String x:Key="Appt_RequestBtn">Codso Ballan</sys:String>
+    <sys:String x:Key="Admin_UploadDoc">Soo Geli Dukumiinti Caafimaad</sys:String>
+    <sys:String x:Key="Admin_Approve">Ansixi</sys:String>
+    <sys:String x:Key="Admin_Reject">Diid</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,214 @@
+<UserControl x:Class="DoctorX.Desktop.Views.WelcomeView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:DoctorX.Desktop.Controls"
+             Background="{DynamicResource AppBackgroundBrush}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.1*"/>
+            <ColumnDefinition Width="1*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left Hero & Language Selection Panel -->
+        <Border Grid.Column="0" Background="{DynamicResource SidebarBackgroundBrush}" Padding="40,36">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,22">
+                        <controls:DoctorXLogo Width="56" Height="56"/>
+                        <StackPanel Margin="14,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="{DynamicResource App_Name}"
+                                       Foreground="#FFFFFF"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="26" FontWeight="Bold"/>
+                            <TextBlock Text="{DynamicResource App_Tagline}"
+                                       Foreground="#93C5FD"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSubtitle}"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <TextBlock Text="{DynamicResource Welcome_Headline}"
+                               Foreground="#FFFFFF"
+                               FontFamily="{StaticResource DoctorXFontFamily}"
+                               FontSize="{DynamicResource FontSizeHero}"
+                               FontWeight="Bold" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="{DynamicResource Welcome_Intro}"
+                               Foreground="#CBD5E1"
+                               FontFamily="{StaticResource DoctorXFontFamily}"
+                               FontSize="{DynamicResource FontSizeSubtitle}"
+                               TextWrapping="Wrap" LineHeight="24" Margin="0,0,0,24"/>
+
+                    <!-- Language Selection -->
+                    <TextBlock Text="{DynamicResource Welcome_SelectLang}"
+                               Foreground="#93C5FD"
+                               FontFamily="{StaticResource DoctorXFontFamily}"
+                               FontSize="{DynamicResource FontSizeBody}"
+                               FontWeight="SemiBold" Margin="0,0,0,10"/>
+
+                    <ItemsControl ItemsSource="{Binding Languages}" Margin="0,0,0,24">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel/>
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding DataContext.SelectLanguageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Code}"
+                                        Margin="0,0,8,8" Padding="14,8" Cursor="Hand"
+                                        Background="#1A3D5E" Foreground="#FFFFFF" BorderBrush="#3B82F6" BorderThickness="1">
+                                    <Button.Template>
+                                        <ControlTemplate TargetType="Button">
+                                            <Border Background="{TemplateBinding Background}"
+                                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                                    CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding NativeName}"
+                                                               FontFamily="{StaticResource DoctorXFontFamily}"
+                                                               FontWeight="SemiBold" FontSize="14"/>
+                                                    <TextBlock Text="{Binding EnglishName}"
+                                                               Foreground="#93C5FD"
+                                                               FontSize="11"/>
+                                                </StackPanel>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </Button.Template>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Medical Safety Disclaimer -->
+                    <Border Background="#152E4A" BorderBrush="#2A517A" BorderThickness="1" CornerRadius="12" Padding="16">
+                        <StackPanel>
+                            <TextBlock Text="SAFETY &amp; SCOPE" Foreground="#4ADE80" FontWeight="Bold" FontSize="12" Margin="0,0,0,4"/>
+                            <TextBlock Text="{DynamicResource App_SafetyDisclaimer}"
+                                       Foreground="#E2E8F0"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSmall}"
+                                       TextWrapping="Wrap" LineHeight="19"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Right Authentication & Phase 1 Entry Card -->
+        <Grid Grid.Column="1" Margin="32">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Border Style="{StaticResource CardBorderStyle}" MaxWidth="460" VerticalAlignment="Center" Padding="28">
+                    <StackPanel>
+                        <!-- Primary Phase 1 Action -->
+                        <Button Content="{DynamicResource Welcome_EnterPreview}"
+                                Command="{Binding EnterPreviewWorkspaceCommand}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="18,13" Margin="0,0,0,20"/>
+
+                        <Separator Background="{DynamicResource BorderSubtleBrush}" Margin="0,0,0,18"/>
+
+                        <!-- Auth Mode Tabs -->
+                        <UniformGrid Columns="3" Margin="0,0,0,18">
+                            <Button Content="{DynamicResource Auth_TabLogin}"
+                                    Command="{Binding SelectLoginTabCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,4,0"/>
+                            <Button Content="{DynamicResource Auth_TabRegister}"
+                                    Command="{Binding SelectRegisterTabCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" Margin="2,0"/>
+                            <Button Content="{DynamicResource Auth_TabRecover}"
+                                    Command="{Binding SelectRecoverTabCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}" Margin="4,0,0,0"/>
+                        </UniformGrid>
+
+                        <!-- Full Name (Register Only) -->
+                        <StackPanel Visibility="{Binding IsRegisterTab, Converter={StaticResource BoolToVis}}" Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Auth_FullName}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSmall}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding FullName, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBoxStyle}"/>
+                        </StackPanel>
+
+                        <!-- Email -->
+                        <StackPanel Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Auth_Email}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSmall}" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding Email, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBoxStyle}"/>
+                        </StackPanel>
+
+                        <!-- Password (Login & Register) -->
+                        <StackPanel Visibility="{Binding IsRecoverTab, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}" Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Auth_Password}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSmall}" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="PwdBox"
+                                         PasswordChanged="PwdBox_PasswordChanged"
+                                         Visibility="{Binding ShowPassword, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"
+                                         Style="{StaticResource ModernPasswordBoxStyle}"/>
+                            <TextBox Text="{Binding Password, UpdateSourceTrigger=PropertyChanged}"
+                                     Visibility="{Binding ShowPassword, Converter={StaticResource BoolToVis}}"
+                                     Style="{StaticResource ModernTextBoxStyle}"/>
+                            <CheckBox Content="{DynamicResource Auth_ShowPassword}"
+                                      IsChecked="{Binding ShowPassword}"
+                                      Foreground="{DynamicResource TextSecondaryBrush}"
+                                      FontFamily="{StaticResource DoctorXFontFamily}"
+                                      Margin="0,8,0,0"/>
+                        </StackPanel>
+
+                        <!-- Confirm Password (Register Only) -->
+                        <StackPanel Visibility="{Binding IsRegisterTab, Converter={StaticResource BoolToVis}}" Margin="0,0,0,12">
+                            <TextBlock Text="{DynamicResource Auth_ConfirmPassword}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSmall}" Margin="0,0,0,4"/>
+                            <PasswordBox x:Name="ConfirmPwdBox"
+                                         PasswordChanged="ConfirmPwdBox_PasswordChanged"
+                                         Visibility="{Binding ShowPassword, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"
+                                         Style="{StaticResource ModernPasswordBoxStyle}"/>
+                            <TextBox Text="{Binding ConfirmPassword, UpdateSourceTrigger=PropertyChanged}"
+                                     Visibility="{Binding ShowPassword, Converter={StaticResource BoolToVis}}"
+                                     Style="{StaticResource ModernTextBoxStyle}"/>
+                        </StackPanel>
+
+                        <!-- Validation / Honest Status Banner -->
+                        <Border Visibility="{Binding StatusMessage, Converter={StaticResource NullToVis}}"
+                                Background="{DynamicResource BrandPrimarySoftBrush}"
+                                BorderBrush="{DynamicResource BrandPrimaryBrush}"
+                                BorderThickness="1" CornerRadius="10" Padding="12" Margin="0,4,0,14">
+                            <TextBlock Text="{Binding StatusMessage}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSmall}"
+                                       TextWrapping="Wrap"/>
+                        </Border>
+
+                        <!-- Action Button -->
+                        <Button Command="{Binding SubmitAuthCommand}" Style="{StaticResource SecondaryButtonStyle}" Padding="14,11">
+                            <TextBlock FontFamily="{StaticResource DoctorXFontFamily}" FontWeight="SemiBold">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Text" Value="{DynamicResource Auth_LoginAction}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsRegisterTab}" Value="True">
+                                                <Setter Property="Text" Value="{DynamicResource Auth_RegisterAction}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsRecoverTab}" Value="True">
+                                                <Setter Property="Text" Value="{DynamicResource Auth_RecoverAction}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</UserControl>

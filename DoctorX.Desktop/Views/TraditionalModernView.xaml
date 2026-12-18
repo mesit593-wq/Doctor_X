@@ -1,0 +1,72 @@
+<UserControl x:Class="DoctorX.Desktop.Views.TraditionalModernView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="1140">
+            <TextBlock Text="{DynamicResource Nav_TraditionalModern}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold" Margin="0,0,0,6"/>
+            <TextBlock Text="Separated Modern Evidence-Based Medical Guidance &amp; Ethiopian Traditional Health Research." Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+
+            <Grid Margin="0,0,0,18">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0">
+                    <StackPanel>
+                        <Border Background="{DynamicResource BrandPrimarySoftBrush}" CornerRadius="8" Padding="10,6" HorizontalAlignment="Left" Margin="0,0,0,10">
+                            <TextBlock Text="{DynamicResource Trad_ModernHeader}" Foreground="{DynamicResource BrandPrimaryBrush}" FontWeight="Bold" FontSize="12"/>
+                        </Border>
+                        <TextBlock Text="{Binding ModernOverview}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" LineHeight="22"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource CardBorderStyle}" Margin="10,0,0,0">
+                    <StackPanel>
+                        <Border Background="{DynamicResource BrandGreenSoftBrush}" CornerRadius="8" Padding="10,6" HorizontalAlignment="Left" Margin="0,0,0,10">
+                            <TextBlock Text="{DynamicResource Trad_TraditionalHeader}" Foreground="{DynamicResource BrandGreenBrush}" FontWeight="Bold" FontSize="12"/>
+                        </Border>
+                        <TextBlock Text="{Binding TraditionalOverview}" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" LineHeight="22" Margin="0,0,0,12"/>
+                        <Border Background="{DynamicResource WarningAmberSoftBrush}" CornerRadius="8" Padding="10">
+                            <TextBlock Text="Safety Standard: Traditional use is always distinguished from scientifically established effectiveness. Never replace prescribed medical therapy." Foreground="{DynamicResource TextPrimaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+                        </Border>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Topic-by-Topic Comparison Cards from Backend -->
+            <ItemsControl ItemsSource="{Binding Topics}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding Title}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold" Margin="0,0,0,10"/>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Border Grid.Column="0" Background="{DynamicResource BrandPrimarySoftBrush}" CornerRadius="8" Padding="12" Margin="0,0,8,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Modern Evidence-Based Care" FontWeight="Bold" Foreground="{DynamicResource BrandPrimaryBrush}" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{Binding ModernMedicalGuidance}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                            <TextBlock Text="{Binding ModernClinicalReferences}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                    <Border Grid.Column="1" Background="{DynamicResource BrandGreenSoftBrush}" CornerRadius="8" Padding="12" Margin="8,0,0,0">
+                                        <StackPanel>
+                                            <TextBlock Text="Traditional Context &amp; Evidence Check" FontWeight="Bold" Foreground="{DynamicResource BrandGreenBrush}" Margin="0,0,0,4"/>
+                                            <TextBlock Text="{Binding TraditionalPracticeSummary}" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                            <TextBlock Text="{Binding EvidenceEvaluation}" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,6"/>
+                                            <TextBlock Text="{Binding SafetyAndInteractionWarnings}" Foreground="{DynamicResource EmergencyRedBrush}" FontSize="12" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

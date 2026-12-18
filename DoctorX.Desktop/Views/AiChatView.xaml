@@ -1,0 +1,141 @@
+<UserControl x:Class="DoctorX.Desktop.Views.AiChatView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Chat Header & Clear Confirmation -->
+        <Border Grid.Row="0" Style="{StaticResource CardBorderStyle}" Padding="14,12" Margin="0,0,0,12">
+            <StackPanel>
+                <DockPanel>
+                    <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                        <Button Content="{DynamicResource Chat_New}" Command="{Binding NewConversationCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                        <Button Content="{DynamicResource Chat_Clear}" Command="{Binding RequestClearCommand}" Style="{StaticResource SecondaryButtonStyle}"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Nav_AiChat}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold"/>
+                        <TextBlock Text="{Binding StatusBanner}" Foreground="{DynamicResource WarningAmberBrush}" FontSize="{DynamicResource FontSizeSmall}" TextWrapping="Wrap"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <Border Visibility="{Binding IsClearConfirmVisible, Converter={StaticResource BoolToVis}}"
+                        Background="{DynamicResource WarningAmberSoftBrush}" CornerRadius="8" Padding="10" Margin="0,10,0,0">
+                    <DockPanel>
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                            <Button Content="Confirm Clear" Command="{Binding ConfirmClearCommand}" Style="{StaticResource EmergencyButtonStyle}" Margin="0,0,8,0"/>
+                            <Button Content="{DynamicResource Common_Close}" Command="{Binding CancelClearCommand}" Style="{StaticResource SecondaryButtonStyle}"/>
+                        </StackPanel>
+                        <TextBlock Text="Clear this conversation?" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Messages Feed -->
+        <Border Grid.Row="1" Style="{StaticResource CardBorderStyle}" Padding="16" Margin="0,0,0,12">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <ItemsControl ItemsSource="{Binding Messages}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,0,0,12" Padding="14" CornerRadius="12" MaxWidth="780">
+                                <Border.Style>
+                                    <Style TargetType="Border">
+                                        <Setter Property="HorizontalAlignment" Value="Left"/>
+                                        <Setter Property="Background" Value="{DynamicResource SurfaceSubtleBrush}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsUser}" Value="True">
+                                                <Setter Property="HorizontalAlignment" Value="Right"/>
+                                                <Setter Property="Background" Value="{DynamicResource BrandPrimarySoftBrush}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding IsSystemWarning}" Value="True">
+                                                <Setter Property="Background" Value="{DynamicResource EmergencyRedSoftBrush}"/>
+                                                <Setter Property="BorderBrush" Value="{DynamicResource EmergencyRedBrush}"/>
+                                                <Setter Property="BorderThickness" Value="1.5"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Border.Style>
+                                <StackPanel>
+                                    <DockPanel Margin="0,0,0,4">
+                                        <TextBlock Text="{Binding Timestamp}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" DockPanel.Dock="Right" Margin="12,0,0,0"/>
+                                        <TextBlock Text="{Binding Sender}" Foreground="{DynamicResource BrandPrimaryBrush}" FontWeight="Bold" FontSize="12"/>
+                                    </DockPanel>
+                                    <TextBlock Text="{Binding Body}" Foreground="{DynamicResource TextPrimaryBrush}"
+                                               FontFamily="{StaticResource DoctorXFontFamily}"
+                                               FontSize="{DynamicResource FontSizeBody}" TextWrapping="Wrap"/>
+
+                                    <!-- Translation Safety Warning -->
+                                    <Border Visibility="{Binding TranslationWarning, Converter={StaticResource NullToVis}}"
+                                            Background="{DynamicResource WarningAmberSoftBrush}" CornerRadius="6" Padding="8" Margin="0,8,0,0">
+                                        <TextBlock Text="{Binding TranslationWarning}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="11" TextWrapping="Wrap"/>
+                                    </Border>
+
+                                    <!-- Source Citations -->
+                                    <ItemsControl ItemsSource="{Binding Citations}" Margin="0,8,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border Background="{DynamicResource SurfaceCardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="8" Margin="0,4,0,0">
+                                                    <StackPanel>
+                                                        <TextBlock FontWeight="SemiBold" FontSize="11" Foreground="{DynamicResource BrandGreenBrush}">
+                                                            <Run Text="{Binding DocumentTitle, Mode=OneWay}"/>
+                                                            <Run Text=" — "/>
+                                                            <Run Text="{Binding Institution, Mode=OneWay}"/>
+                                                            <Run Text=" ("/>
+                                                            <Run Text="{Binding PublishedDate, Mode=OneWay}"/>
+                                                            <Run Text=")"/>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Excerpt}" FontSize="11" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap"/>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <!-- Copy / Feedback Actions (AI messages only) -->
+                                    <StackPanel Orientation="Horizontal" Margin="0,8,0,0"
+                                                Visibility="{Binding IsUser, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                                        <Button Content="{DynamicResource Chat_Copy}"
+                                                Command="{Binding DataContext.CopyMessageCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding Body}"
+                                                Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="0,0,6,0" FontSize="11"/>
+                                        <Button Content="Helpful"
+                                                Command="{Binding DataContext.SendFeedbackCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                                CommandParameter="{Binding}"
+                                                Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" FontSize="11"/>
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Border>
+
+        <!-- Input & Quick Prompts -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorderStyle}" Padding="14">
+            <StackPanel>
+                <WrapPanel Margin="0,0,0,10">
+                    <Button Content="What is malaria?" Command="{Binding UseSamplePromptCommand}" CommandParameter="What is malaria?" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                    <Button Content="How to prevent high blood pressure?" Command="{Binding UseSamplePromptCommand}" CommandParameter="How can I prevent high blood pressure?" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                    <Button Content="Test Emergency Alert: Difficulty breathing" Command="{Binding UseSamplePromptCommand}" CommandParameter="I have difficulty breathing and severe chest pain" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                </WrapPanel>
+                <DockPanel>
+                    <Button Content="{DynamicResource Chat_Stop}" Command="{Binding StopResponseCommand}"
+                            Visibility="{Binding IsSending, Converter={StaticResource BoolToVis}}"
+                            Style="{StaticResource EmergencyButtonStyle}" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                    <Button Content="{DynamicResource Chat_Send}" Command="{Binding SendMessageCommand}"
+                            Style="{StaticResource PrimaryButtonStyle}" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                    <TextBox Text="{Binding DraftMessage, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}">
+                        <TextBox.InputBindings>
+                            <KeyBinding Key="Return" Command="{Binding SendMessageCommand}"/>
+                        </TextBox.InputBindings>
+                    </TextBox>
+                </DockPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

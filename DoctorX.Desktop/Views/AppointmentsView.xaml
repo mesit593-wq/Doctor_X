@@ -1,0 +1,54 @@
+<UserControl x:Class="DoctorX.Desktop.Views.AppointmentsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="920">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <DockPanel Margin="0,0,0,10">
+                        <Button Content="Refresh" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButtonStyle}" DockPanel.Dock="Right"/>
+                        <TextBlock Text="{DynamicResource Nav_Appointments}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold"/>
+                    </DockPanel>
+                    <TextBlock Text="{Binding StatusMessage}" Foreground="{DynamicResource WarningAmberBrush}" TextWrapping="Wrap" Margin="0,0,0,14"/>
+
+                    <TextBlock Text="Participating Healthcare Facility" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <ComboBox ItemsSource="{Binding ParticipatingFacilities}" SelectedItem="{Binding SelectedFacility}" DisplayMemberPath="Name" Padding="10" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Service" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding ServiceName, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Preferred Date" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <DatePicker SelectedDate="{Binding RequestedDate}" Padding="8" Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Optional Notes" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding Notes, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}" Margin="0,0,0,14"/>
+
+                    <Button Content="{DynamicResource Appt_RequestBtn}" Command="{Binding SubmitRequestCommand}" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left"/>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding MyAppointments}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                            <DockPanel>
+                                <Button Content="Cancel Request"
+                                        Command="{Binding DataContext.CancelAppointmentCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding Id}"
+                                        Style="{StaticResource SecondaryButtonStyle}" DockPanel.Dock="Right"/>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding FacilityName}" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubtitle}"/>
+                                    <TextBlock Foreground="{DynamicResource TextSecondaryBrush}">
+                                        <Run Text="{Binding ServiceName, Mode=OneWay}"/>
+                                        <Run Text=" · Status: "/>
+                                        <Run Text="{Binding Status, Mode=OneWay}"/>
+                                    </TextBlock>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

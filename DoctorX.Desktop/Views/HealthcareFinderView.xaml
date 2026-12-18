@@ -1,0 +1,43 @@
+<UserControl x:Class="DoctorX.Desktop.Views.HealthcareFinderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="1040">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Nav_HealthcareFinder}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <DockPanel>
+                        <Button Content="{DynamicResource Common_Search}" Command="{Binding SearchCommand}" Style="{StaticResource PrimaryButtonStyle}" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                        <ComboBox ItemsSource="{Binding FacilityTypes}" SelectedItem="{Binding SelectedFacilityType}" Width="220" Padding="10" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                        <TextBox Text="{Binding CityQuery, UpdateSourceTrigger=PropertyChanged}" Style="{StaticResource ModernTextBoxStyle}"/>
+                    </DockPanel>
+                    <TextBlock Text="{Binding SearchNote}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"/>
+                </StackPanel>
+            </Border>
+
+            <ItemsControl ItemsSource="{Binding Facilities}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,10">
+                            <StackPanel>
+                                <DockPanel>
+                                    <Border Background="{DynamicResource BrandPrimarySoftBrush}" CornerRadius="6" Padding="8,3" DockPanel.Dock="Right">
+                                        <TextBlock Text="{Binding FacilityType}" Foreground="{DynamicResource BrandPrimaryBrush}" FontSize="11" FontWeight="Bold"/>
+                                    </Border>
+                                    <TextBlock Text="{Binding Name}" Foreground="{DynamicResource TextPrimaryBrush}" FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="Bold"/>
+                                </DockPanel>
+                                <TextBlock Text="{Binding Address}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,4,0,4"/>
+                                <TextBlock FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}">
+                                    <Run Text="Verified Phone: "/>
+                                    <Run Text="{Binding VerifiedPhone, TargetNullValue='Not verified yet'}"/>
+                                    <Run Text="  |  Hours: "/>
+                                    <Run Text="{Binding VerifiedHours, TargetNullValue='Not verified yet'}"/>
+                                </TextBlock>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

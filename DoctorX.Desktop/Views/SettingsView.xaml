@@ -1,0 +1,69 @@
+<UserControl x:Class="DoctorX.Desktop.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="820">
+            <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Settings_Title}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontFamily="{StaticResource DoctorXFontFamily}"
+                               FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                    <!-- Language -->
+                    <TextBlock Text="{DynamicResource Top_Language}" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <ComboBox ItemsSource="{Binding PrimaryLanguages}" SelectedItem="{Binding SelectedLanguage}" Padding="10" Margin="0,0,0,16">
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock FontFamily="{StaticResource DoctorXFontFamily}">
+                                    <Run Text="{Binding NativeName, Mode=OneWay}"/>
+                                    <Run Text=" — "/>
+                                    <Run Text="{Binding EnglishName, Mode=OneWay}"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
+
+                    <!-- Theme -->
+                    <TextBlock Text="{DynamicResource Settings_ThemeLabel}" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Button Content="{DynamicResource Top_ThemeLight}" Command="{Binding SetLightThemeCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,10,0"/>
+                        <Button Content="{DynamicResource Top_ThemeDark}" Command="{Binding SetDarkThemeCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,14,0"/>
+                        <TextBlock Text="{Binding CurrentThemeLabel}" Foreground="{DynamicResource BrandPrimaryBrush}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+
+                    <!-- Text Size -->
+                    <TextBlock Text="{DynamicResource Settings_TextSize}" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                        <Button Content="{DynamicResource Settings_FontCompact}" Command="{Binding SetFontCompactCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                        <Button Content="{DynamicResource Settings_FontStandard}" Command="{Binding SetFontStandardCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0"/>
+                        <Button Content="{DynamicResource Settings_FontLarge}" Command="{Binding SetFontLargeCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,14,0"/>
+                        <TextBlock Text="{Binding CurrentFontScaleLabel}" Foreground="{DynamicResource BrandGreenBrush}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+
+                    <!-- Extensible Future Languages -->
+                    <TextBlock Text="Prepared Extensible Language Slots (Phase 2+):" Foreground="{DynamicResource TextSecondaryBrush}" FontWeight="SemiBold" Margin="0,4,0,6"/>
+                    <ItemsControl ItemsSource="{Binding PlannedLanguages}" Margin="0,0,0,14">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Foreground="{DynamicResource TextSecondaryBrush}">
+                                    <Run Text="• "/>
+                                    <Run Text="{Binding EnglishName, Mode=OneWay}"/>
+                                    <Run Text=" ("/>
+                                    <Run Text="{Binding NativeName, Mode=OneWay}"/>
+                                    <Run Text=") — "/>
+                                    <Run Text="{Binding Notes, Mode=OneWay}"/>
+                                </TextBlock>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <!-- Privacy -->
+                    <Border Background="{DynamicResource BrandGreenSoftBrush}" CornerRadius="10" Padding="12">
+                        <TextBlock Text="{DynamicResource Settings_PrivacyNote}" Foreground="{DynamicResource TextPrimaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" TextWrapping="Wrap"/>
+                    </Border>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

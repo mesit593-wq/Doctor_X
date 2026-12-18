@@ -1,0 +1,177 @@
+<Window x:Class="DoctorX.Desktop.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:DoctorX.Desktop.Controls"
+        xmlns:views="clr-namespace:DoctorX.Desktop.Views"
+        Title="DOCTOR X – Your Smart Health Assistant"
+        Width="1360" Height="860"
+        MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackgroundBrush}"
+        FontFamily="{StaticResource DoctorXFontFamily}">
+
+    <Grid>
+        <!-- Welcome & Auth Screen (shown before entering workspace) -->
+        <views:WelcomeView DataContext="{Binding WelcomeViewModel}"
+                           Visibility="{Binding DataContext.IsInWorkspace, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+
+        <!-- Main Authenticated / Phase 1 Workspace Shell -->
+        <Grid Visibility="{Binding IsInWorkspace, Converter={StaticResource BoolToVis}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Collapsible Left Sidebar -->
+            <Border Grid.Column="0" Width="{Binding SidebarWidth}"
+                    Background="{DynamicResource SidebarBackgroundBrush}">
+                <DockPanel>
+                    <!-- Brand Header & Collapse Toggle -->
+                    <DockPanel DockPanel.Dock="Top" Margin="14,16,12,16">
+                        <Button Command="{Binding ToggleSidebarCommand}"
+                                DockPanel.Dock="Right"
+                                Background="Transparent" BorderThickness="0"
+                                Foreground="{DynamicResource SidebarTextBrush}"
+                                FontFamily="Segoe MDL2 Assets" Content="&#xE700;"
+                                FontSize="16" Cursor="Hand" Padding="6"
+                                ToolTip="{DynamicResource Nav_CollapseSidebar}"/>
+                        <StackPanel Orientation="Horizontal"
+                                    Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                            <controls:DoctorXLogo Width="36" Height="36"/>
+                            <StackPanel Margin="10,0,0,0" VerticalAlignment="Center">
+                                <TextBlock Text="{DynamicResource App_Name}" Foreground="#FFFFFF" FontWeight="Bold" FontSize="15"/>
+                                <TextBlock Text="v0.1 · Phase 1" Foreground="#93C5FD" FontSize="11"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </DockPanel>
+
+                    <!-- Safety Reminder Footer in Sidebar -->
+                    <Border DockPanel.Dock="Bottom"
+                            Margin="10,8,10,14" Padding="10"
+                            Background="#152E4A" CornerRadius="10"
+                            Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}">
+                        <TextBlock Text="AI Health Info Assistant · Not a Doctor"
+                                   Foreground="#93C5FD" FontSize="11" TextWrapping="Wrap" HorizontalAlignment="Center"/>
+                    </Border>
+
+                    <!-- Navigation Items -->
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <ItemsControl ItemsSource="{Binding SidebarItems}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Button Command="{Binding DataContext.NavigateCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                            CommandParameter="{Binding Route}"
+                                            Style="{StaticResource SidebarNavButtonStyle}"
+                                            ToolTip="{Binding Title}">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="{Binding IconGlyph}"
+                                                       FontFamily="Segoe MDL2 Assets"
+                                                       FontSize="16" VerticalAlignment="Center" Width="26"/>
+                                            <TextBlock Text="{Binding Title}"
+                                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                                       VerticalAlignment="Center" Margin="6,0,0,0"
+                                                       Visibility="{Binding DataContext.IsSidebarCollapsed, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}, ConverterParameter=Invert}"/>
+                                        </StackPanel>
+                                    </Button>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+
+            <!-- Right Main Area: Topbar + Page Content -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Top Navigation Bar -->
+                <Border Grid.Row="0" Background="{DynamicResource TopbarBackgroundBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1"
+                        Padding="22,12">
+                    <DockPanel>
+                        <!-- Right Controls -->
+                        <StackPanel Orientation="Horizontal" DockPanel.Dock="Right" VerticalAlignment="Center">
+                            <!-- Connection Status Badge -->
+                            <Border Background="{DynamicResource WarningAmberSoftBrush}" CornerRadius="8" Padding="10,6" Margin="0,0,10,0" VerticalAlignment="Center">
+                                <TextBlock Text="{Binding ConnectionBadgeText}"
+                                           Foreground="{DynamicResource WarningAmberBrush}"
+                                           FontFamily="{StaticResource DoctorXFontFamily}"
+                                           FontSize="12" FontWeight="SemiBold"/>
+                            </Border>
+
+                            <!-- Emergency Shortcut -->
+                            <Button Content="{DynamicResource Top_EmergencyBtn}"
+                                    Command="{Binding OpenEmergencyModalCommand}"
+                                    Style="{StaticResource EmergencyButtonStyle}"
+                                    Margin="0,0,10,0"/>
+
+                            <!-- Live Language Selector -->
+                            <ComboBox ItemsSource="{Binding AvailableLanguages}"
+                                      SelectedItem="{Binding SelectedLanguage}"
+                                      DisplayMemberPath="NativeName"
+                                      Width="140" Padding="8,6" Margin="0,0,10,0" VerticalAlignment="Center"
+                                      FontFamily="{StaticResource DoctorXFontFamily}"/>
+
+                            <!-- Theme Switch -->
+                            <Button Content="{Binding ThemeToggleLabel}"
+                                    Command="{Binding ToggleThemeCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,10,0"/>
+
+                            <!-- Notifications -->
+                            <Button Content="{DynamicResource Top_Notifications}"
+                                    Command="{Binding ToggleNotificationsCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Margin="0,0,10,0"/>
+
+                            <!-- Sign Out to Welcome Screen -->
+                            <Button Content="{DynamicResource Top_SignOut}"
+                                    Command="{Binding SignOutCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"/>
+                        </StackPanel>
+
+                        <!-- Current Page Title -->
+                        <TextBlock Text="{Binding CurrentPageTitle}"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource DoctorXFontFamily}"
+                                   FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+                    </DockPanel>
+                </Border>
+
+                <!-- Dynamic Active View Content -->
+                <ContentControl Grid.Row="1" Content="{Binding CurrentViewModel}"/>
+
+                <!-- Notifications Dropdown Panel -->
+                <Border Grid.Row="1" Width="360" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,20,0"
+                        Style="{StaticResource CardBorderStyle}"
+                        Visibility="{Binding IsNotificationsOpen, Converter={StaticResource BoolToVis}}">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,10">
+                            <Button Content="{DynamicResource Common_Close}" Command="{Binding ToggleNotificationsCommand}" Style="{StaticResource SecondaryButtonStyle}" DockPanel.Dock="Right" Padding="10,4"/>
+                            <TextBlock Text="{DynamicResource Top_Notifications}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Bold" FontSize="15" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding Notifications}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Background="{DynamicResource SurfaceSubtleBrush}" CornerRadius="8" Padding="10" Margin="0,0,0,8">
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding Title}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding Message}" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+
+        <!-- Emergency Warning Modal Overlay (Accessible from Anywhere) -->
+        <controls:EmergencyOverlayControl Visibility="{Binding IsEmergencyModalOpen, Converter={StaticResource BoolToVis}}"/>
+    </Grid>
+</Window>

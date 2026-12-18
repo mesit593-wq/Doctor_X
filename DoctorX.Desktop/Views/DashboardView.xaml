@@ -1,0 +1,190 @@
+<UserControl x:Class="DoctorX.Desktop.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="24">
+        <StackPanel MaxWidth="1240">
+            <!-- Hero Welcome & Search Card -->
+            <Border Background="{DynamicResource BrandPrimarySoftBrush}"
+                    BorderBrush="{DynamicResource BorderSubtleBrush}"
+                    BorderThickness="1" CornerRadius="16" Padding="24" Margin="0,0,0,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="{DynamicResource Dash_WelcomeTitle}"
+                                   Foreground="{DynamicResource TextPrimaryBrush}"
+                                   FontFamily="{StaticResource DoctorXFontFamily}"
+                                   FontSize="{DynamicResource FontSizeHero}" FontWeight="Bold"/>
+                        <TextBlock Text="{DynamicResource Dash_WelcomeSubtitle}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontFamily="{StaticResource DoctorXFontFamily}"
+                                   FontSize="{DynamicResource FontSizeSubtitle}"
+                                   Margin="0,6,0,14" TextWrapping="Wrap"/>
+
+                        <!-- Search Ethiopian Health Topics -->
+                        <DockPanel MaxWidth="680" HorizontalAlignment="Left">
+                            <Button Content="{DynamicResource Common_Close}"
+                                    Command="{Binding ClearSearchCommand}"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    DockPanel.Dock="Right" Margin="8,0,0,0"
+                                    Visibility="{Binding SearchQuery, Converter={StaticResource NullToVis}}"/>
+                            <TextBox Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                                     Style="{StaticResource ModernTextBoxStyle}"
+                                     MinWidth="420"
+                                     ToolTip="{DynamicResource Dash_SearchPlaceholder}"/>
+                        </DockPanel>
+                        <TextBlock Text="{DynamicResource Dash_SearchPlaceholder}"
+                                   Foreground="{DynamicResource TextSecondaryBrush}"
+                                   FontFamily="{StaticResource DoctorXFontFamily}"
+                                   FontSize="{DynamicResource FontSizeSmall}" Margin="2,6,0,0"/>
+                    </StackPanel>
+
+                    <Button Grid.Column="1"
+                            Content="{DynamicResource Dash_EmergencyShortcut}"
+                            Command="{Binding OpenEmergencyCommand}"
+                            Style="{StaticResource EmergencyButtonStyle}"
+                            VerticalAlignment="Top" Margin="16,0,0,0"/>
+                </Grid>
+            </Border>
+
+            <!-- Quick Actions -->
+            <TextBlock Text="{DynamicResource Dash_QuickActions}"
+                       Foreground="{DynamicResource TextPrimaryBrush}"
+                       FontFamily="{StaticResource DoctorXFontFamily}"
+                       FontSize="{DynamicResource FontSizeTitle}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+            <UniformGrid Columns="4" Margin="0,0,0,22">
+                <Button Command="{Binding OpenAiChatCommand}" Style="{StaticResource CardBorderStyle}" Margin="0,0,10,0" Padding="16" Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="AI Health Chat" Foreground="{DynamicResource BrandPrimaryBrush}" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubtitle}"/>
+                        <TextBlock Text="{DynamicResource Dash_StartChat}" Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding OpenSymptomCheckerCommand}" Style="{StaticResource CardBorderStyle}" Margin="5,0" Padding="16" Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="Symptom Checker" Foreground="{DynamicResource BrandGreenBrush}" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubtitle}"/>
+                        <TextBlock Text="{DynamicResource Dash_CheckSymptoms}" Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding OpenHealthcareFinderCommand}" Style="{StaticResource CardBorderStyle}" Margin="5,0" Padding="16" Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="Healthcare Finder" Foreground="{DynamicResource BrandPrimaryBrush}" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubtitle}"/>
+                        <TextBlock Text="{DynamicResource Dash_FindCare}" Foreground="{DynamicResource TextSecondaryBrush}" FontFamily="{StaticResource DoctorXFontFamily}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button Command="{Binding OpenMedicalLibraryCommand}" Style="{StaticResource CardBorderStyle}" Margin="10,0,0,0" Padding="16" Cursor="Hand">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Nav_MedicalLibrary}" Foreground="{DynamicResource BrandGreenBrush}" FontFamily="{StaticResource DoctorXFontFamily}" FontWeight="Bold" FontSize="{DynamicResource FontSizeSubtitle}"/>
+                        <TextBlock Text="Browse approved clinical &amp; educational guidelines" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <!-- Main Two-Column Content: Topics + Detail / Notices -->
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1.3*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Ethiopian Priority Health Topics List -->
+                <StackPanel Grid.Column="0" Margin="0,0,14,0">
+                    <TextBlock Text="{DynamicResource Dash_TopicsHeader}"
+                               Foreground="{DynamicResource TextPrimaryBrush}"
+                               FontFamily="{StaticResource DoctorXFontFamily}"
+                               FontSize="{DynamicResource FontSizeTitle}" FontWeight="SemiBold" Margin="0,0,0,12"/>
+
+                    <ItemsControl ItemsSource="{Binding FilteredTopics}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Button Command="{Binding DataContext.SelectTopicCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"
+                                        HorizontalContentAlignment="Stretch"
+                                        Margin="0,0,0,10" Cursor="Hand" Background="Transparent" BorderThickness="0" Padding="0">
+                                    <Border Style="{StaticResource CardBorderStyle}" Padding="16">
+                                        <StackPanel>
+                                            <DockPanel>
+                                                <Border Background="{DynamicResource BrandGreenSoftBrush}" CornerRadius="6" Padding="8,3" DockPanel.Dock="Right">
+                                                    <TextBlock Text="{Binding Category}" Foreground="{DynamicResource BrandGreenBrush}" FontSize="11" FontWeight="SemiBold"/>
+                                                </Border>
+                                                <TextBlock Text="{Binding Title}"
+                                                           Foreground="{DynamicResource TextPrimaryBrush}"
+                                                           FontFamily="{StaticResource DoctorXFontFamily}"
+                                                           FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="SemiBold"/>
+                                            </DockPanel>
+                                            <TextBlock Text="{Binding Summary}"
+                                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                                       FontSize="{DynamicResource FontSizeBody}"
+                                                       TextWrapping="Wrap" Margin="0,6,0,0"/>
+                                        </StackPanel>
+                                    </Border>
+                                </Button>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+
+                <!-- Right Column: Selected Topic Guidance + Notices + Recent Conversations -->
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <!-- Selected Topic Detail -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16"
+                            Visibility="{Binding SelectedTopic, Converter={StaticResource NullToVis}}">
+                        <StackPanel>
+                            <TextBlock Text="EDUCATIONAL TOPIC GUIDE" Foreground="{DynamicResource BrandPrimaryBrush}" FontSize="11" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding SelectedTopic.Title}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       FontSize="{DynamicResource FontSizeTitle}" FontWeight="Bold" TextWrapping="Wrap" Margin="0,4,0,10"/>
+                            <TextBlock Text="Prevention &amp; Self-Care" Foreground="{DynamicResource BrandGreenBrush}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding SelectedTopic.KeyPreventionTip}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <TextBlock Text="When to Seek Medical Care" Foreground="{DynamicResource WarningAmberBrush}" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding SelectedTopic.WhenToSeekCare}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+                            <TextBlock Text="{Binding SelectedTopic.SourceAttribution}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Recent Conversations (Honest Empty State) -->
+                    <Border Style="{StaticResource CardBorderStyle}" Margin="0,0,0,16">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Dash_RecentConversations}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                            <TextBlock Text="{DynamicResource Dash_NoConversations}"
+                                       Foreground="{DynamicResource TextSecondaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeBody}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+
+                    <!-- System & Safety Notices -->
+                    <Border Style="{StaticResource CardBorderStyle}">
+                        <StackPanel>
+                            <TextBlock Text="{DynamicResource Dash_SystemNotices}"
+                                       Foreground="{DynamicResource TextPrimaryBrush}"
+                                       FontFamily="{StaticResource DoctorXFontFamily}"
+                                       FontSize="{DynamicResource FontSizeSubtitle}" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <ItemsControl ItemsSource="{Binding Notices}">
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{DynamicResource SurfaceSubtleBrush}" CornerRadius="10" Padding="12" Margin="0,0,0,8">
+                                            <StackPanel>
+                                                <TextBlock Text="{Binding Title}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Message}" Foreground="{DynamicResource TextSecondaryBrush}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"/>
+                                            </StackPanel>
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

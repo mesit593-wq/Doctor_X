@@ -1,0 +1,17 @@
+<UserControl x:Class="DoctorX.Desktop.Controls.DoctorXLogo"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="44" Height="44">
+    <Grid>
+        <Ellipse Fill="{DynamicResource BrandPrimaryBrush}"/>
+        <Ellipse Margin="3" Stroke="{DynamicResource BrandGreenBrush}" StrokeThickness="2"/>
+        <!-- Medical Cross -->
+        <Rectangle Width="8" Height="24" Fill="#FFFFFF" RadiusX="2" RadiusY="2"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <Rectangle Width="24" Height="8" Fill="#FFFFFF" RadiusX="2" RadiusY="2"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <!-- Subtle Heartbeat Accent -->
+        <Path Data="M 8,28 L 15,28 L 18,22 L 22,33 L 26,20 L 29,28 L 36,28"
+              Stroke="#E8F1FF" StrokeThickness="1.8" StrokeLineJoin="Round" Opacity="0.85"/>
+    </Grid>
+</UserControl>

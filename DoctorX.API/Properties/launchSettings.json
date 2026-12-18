@@ -1,0 +1,12 @@
+{
+  "profiles": {
+    "DoctorX.API": {
+      "commandName": "Project",
+      "launchBrowser": true,
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "applicationUrl": "https://localhost:51178;http://localhost:51179"
+    }
+  }
+}
